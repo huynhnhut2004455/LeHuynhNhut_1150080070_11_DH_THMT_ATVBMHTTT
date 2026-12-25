@@ -1,0 +1,33 @@
+{
+  "vcdb": {
+    "rows_raw": 11158,
+    "rows_after_dedup": 11114,
+    "duplicates_removed": 44,
+    "missing_incident_id": 0,
+    "missing_year": 0,
+    "year_min": 1971,
+    "year_max": 2026,
+    "confirmed_incidents": 11005
+  },
+  "kev": {
+    "rows_raw": 1815,
+    "rows_after_dedup": 1815,
+    "columns": [
+      "cveID",
+      "vendorProject",
+      "product",
+      "vulnerabilityName",
+      "dateAdded",
+      "shortDescription",
+      "requiredAction",
+      "dueDate",
+      "knownRansomwareCampaignUse",
+      "forensicTriage",
+      "notes",
+      "cwes"
+    ]
+  },
+  "epss_files": [
+    "epss_scores-current.csv.gz"
+  ]
+}

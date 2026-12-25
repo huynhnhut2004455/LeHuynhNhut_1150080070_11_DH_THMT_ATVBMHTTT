@@ -1,0 +1,6 @@
+2026-12-15 14:18:35,684 INFO Cấu hình: config\default.yaml | 256 danh mục | ngân sách=[65000, 162500, 325000, 487500, 650000]
+2026-12-15 14:18:37,132 INFO seed 42 xong (1.4s)
+2026-12-15 14:18:38,614 INFO seed 43 xong (1.5s)
+2026-12-15 14:18:40,092 INFO seed 44 xong (1.5s)
+2026-12-15 14:18:40,207 INFO Độ nhạy cho danh mục pat2/mfa2/bac1/mon2 (ngân sách 325000): top tham số = ['loss_median[ransomware]', 'lambda[ransomware]', 'loss_median[credential_abuse]']
+2026-12-15 14:18:46,758 INFO Xong trong 11.1s, RAM đỉnh nan MB (NaN = không đo được trên Windows). Kết quả ở results/
