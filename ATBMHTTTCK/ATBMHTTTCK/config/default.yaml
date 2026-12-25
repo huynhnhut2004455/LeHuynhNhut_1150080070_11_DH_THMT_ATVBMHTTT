@@ -1,0 +1,90 @@
+# =============================================================================
+# CẤU HÌNH MẶC ĐỊNH - mọi tham số của thí nghiệm nằm ở đây (không hard-code).
+#
+# !!! QUAN TRỌNG !!!
+# Toàn bộ số trong file này là GIÁ TRỊ MINH HỌA (giả định của nhóm), CHƯA được
+# hiệu chỉnh từ dữ liệu thật. Trước khi nộp bài bạn phải:
+#   1) hiệu chỉnh lambda / p0 / loss từ VCDB, CISA KEV, EPSS, báo cáo chi phí sự cố;
+#   2) điền cột `source` cho TỪNG tham số (nguồn dữ liệu hay "giả định của nhóm");
+#   3) ghi lại toàn bộ vào DATA_MANIFEST.md và báo cáo.
+# Bộ ba [min, mode, max] là phân phối tam giác (giống paper John et al. 2026).
+# =============================================================================
+
+experiment:
+  seeds: [42, 43, 44]          # tối thiểu 3 lần chạy; tăng lên 10 nếu máy đủ
+  n_train: 5000                # số kịch bản Monte Carlo dùng để CHỌN danh mục
+  n_eval: 10000                # số kịch bản độc lập dùng để ĐÁNH GIÁ (chống chọn-trên-cùng-mẫu)
+  sampler: lhs                 # lhs (Latin Hypercube, như paper) | random
+  cvar_alpha: 0.95
+  budget_fractions: [0.10, 0.25, 0.50, 0.75, 1.00]   # tỷ lệ so với tổng chi phí mức cao nhất
+  copula_rho: 0.5              # hệ số tương quan của BIẾN THỂ (yếu tố "môi trường đe dọa" chung)
+  tornado_top_k: 12
+  convergence_n: [500, 1000, 5000, 20000]   # đo hội tụ + chi phí tính toán theo số mẫu
+  convergence_budget_fraction: 0.50
+
+# Mức đầu tư rời rạc: 0 = không làm, 1 = cơ bản, 2 = tốt, 3 = đầy đủ.
+levels: [0, 1, 2, 3]
+# Tỷ lệ hiệu quả tối đa đạt được ở mỗi mức (rút gọn dần: lợi ích biên giảm).
+level_effect_fraction: [0.0, 0.5, 0.8, 1.0]
+
+# Chi phí hằng năm (USD) theo mức, đã quy về cùng năm giá.
+controls:
+  patching:
+    cost_per_level: [0, 40000, 90000, 160000]
+    cost_multiplier: [0.9, 1.0, 1.2]     # bất định chi phí, như paper (0.9x - 1.2x)
+    source: "giả định của nhóm - minh họa"
+  mfa:
+    cost_per_level: [0, 25000, 60000, 110000]
+    cost_multiplier: [0.9, 1.0, 1.2]
+    source: "giả định của nhóm - minh họa"
+  backup:
+    cost_per_level: [0, 30000, 70000, 130000]
+    cost_multiplier: [0.9, 1.0, 1.2]
+    source: "giả định của nhóm - minh họa"
+  monitoring:
+    cost_per_level: [0, 60000, 140000, 250000]
+    cost_multiplier: [0.9, 1.0, 1.2]
+    source: "giả định của nhóm - minh họa"
+
+# Vector đe dọa k. Số sự cố/năm ~ Poisson(lambda); mỗi sự cố thành công với
+# xác suất p0 (khi chưa có kiểm soát); thiệt hại mỗi sự cố ~ Lognormal(median, sigma)
+# (đuôi nặng - paper thừa nhận chi phí tấn công là điểm yếu).
+threats:
+  vuln_exploit:
+    lambda: [2.0, 4.0, 8.0]
+    p0: [0.15, 0.25, 0.40]
+    loss_median: [50000, 150000, 400000]
+    loss_sigma: 1.0
+    source: "minh họa - hiệu chỉnh lambda/p0 bằng CISA KEV + EPSS"
+  credential_abuse:
+    lambda: [2.0, 4.0, 8.0]
+    p0: [0.20, 0.30, 0.45]
+    loss_median: [40000, 120000, 300000]
+    loss_sigma: 1.0
+    source: "minh họa - hiệu chỉnh bằng VCDB (action: use of stolen creds)"
+  ransomware:
+    lambda: [0.5, 1.5, 3.0]
+    p0: [0.20, 0.35, 0.55]
+    loss_median: [150000, 400000, 1000000]
+    loss_sigma: 1.2
+    source: "minh họa - hiệu chỉnh bằng VCDB + báo cáo chi phí sự cố"
+  data_exfiltration:
+    lambda: [0.5, 2.0, 4.0]
+    p0: [0.10, 0.20, 0.35]
+    loss_median: [80000, 250000, 700000]
+    loss_sigma: 1.1
+    source: "minh họa - hiệu chỉnh bằng VCDB"
+
+# Hiệu ứng: kiểm soát i giảm (prob) xác suất thành công hoặc (severity) mức thiệt hại
+# của vector k, tối đa [min, mode, max] khi ở mức đầy đủ.
+effects:
+  - {control: patching,   threat: vuln_exploit,      target: prob,     max_reduction: [0.40, 0.60, 0.80]}
+  - {control: patching,   threat: ransomware,        target: prob,     max_reduction: [0.05, 0.15, 0.30]}
+  - {control: mfa,        threat: credential_abuse,  target: prob,     max_reduction: [0.50, 0.70, 0.90]}
+  - {control: mfa,        threat: ransomware,        target: prob,     max_reduction: [0.10, 0.25, 0.40]}
+  - {control: mfa,        threat: data_exfiltration, target: prob,     max_reduction: [0.05, 0.15, 0.30]}
+  - {control: backup,     threat: ransomware,        target: severity, max_reduction: [0.40, 0.60, 0.85]}
+  - {control: monitoring, threat: vuln_exploit,      target: severity, max_reduction: [0.10, 0.20, 0.35]}
+  - {control: monitoring, threat: credential_abuse,  target: severity, max_reduction: [0.10, 0.25, 0.40]}
+  - {control: monitoring, threat: ransomware,        target: severity, max_reduction: [0.15, 0.30, 0.50]}
+  - {control: monitoring, threat: data_exfiltration, target: severity, max_reduction: [0.20, 0.40, 0.60]}
