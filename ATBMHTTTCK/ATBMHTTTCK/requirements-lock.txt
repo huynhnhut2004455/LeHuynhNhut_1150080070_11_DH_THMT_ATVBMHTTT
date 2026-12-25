@@ -1,8 +1,0 @@
-# Phiên bản chính xác đã chạy thử (Python 3.13.16, Linux). Dùng file này để tái lập đúng môi trường:
-#   python -m venv .venv && source .venv/bin/activate && pip install -r requirements-lock.txt
-numpy==2.5.3
-scipy==1.18.1
-pandas==3.0.5
-pyyaml==6.0.3
-matplotlib==3.11.2
-pytest==9.1.1
