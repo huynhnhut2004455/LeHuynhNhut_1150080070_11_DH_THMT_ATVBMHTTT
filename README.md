@@ -1,9 +1,9 @@
 # BCRA cho danh mục kiểm soát: patching, MFA, backup, monitoring
 
 Khung thực nghiệm Python cho đề tài *An Toàn Bảo Mật Thông Tin – "Phân tích lợi ích–chi phí–rủi ro của danh mục kiểm soát"*.
-Phương pháp lấy từ John et al. (2026), *Benefit–cost–risk analysis of cybersecurity R&D*, J. Cybersecurity 12(1), tyag009, DOI [10.1093/cybsec/tyag009](https://doi.org/10.1093/cybsec/tyag009): khoảng ước lượng → phân phối tam giác → Monte Carlo → net benefit/BCR → độ nhạy. Phần **áp vào bài toán tối ưu ngân sách 4 kiểm soát** là đóng góp riêng của nhóm.
+Phương pháp lấy từ John et al. (2026), *Benefit–cost–risk analysis of cybersecurity R&D*, J. Cybersecurity 12(1), tyag009, DOI [10.1093/cybsec/tyag009](https://doi.org/10.1093/cybsec/tyag009): khoảng ước lượng → phân phối tam giác → Monte Carlo → net benefit/BCR → độ nhạy.
 
-> ## ⚠️ Đọc trước khi dùng số liệu
+> ## Đọc trước khi dùng số liệu
 > **Mọi tham số trong `config/default.yaml` là số MINH HỌA**, chưa hiệu chỉnh từ dữ liệu thật. Kết quả hiện tại chỉ chứng minh khung chạy đúng, **chưa phải kết luận nghiên cứu**. Bạn phải hiệu chỉnh tham số (mục 7), điền nguồn cho từng tham số, rồi mới chạy lại và viết báo cáo.
 
 ## 1. Chạy từ đầu
